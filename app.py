@@ -1,8 +1,10 @@
 import sqlite3
 from flask import Flask, request, session, redirect
+import os
+from dotenv import load_dotenv
 
-app = Flask(__name__)
-app.secret_key = "dev"
+load_dotenv()
+app.secret_key = os.environ["SECRET_KEY"]
 
 def db():
     return sqlite3.connect("app.db")
